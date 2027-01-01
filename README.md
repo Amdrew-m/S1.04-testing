@@ -71,3 +71,26 @@ src/test/java/level1/exercise2/
 - La letra se calcula con el resto de dividir el número del DNI entre 23. Ese resto es la posición de la letra en la lista oficial de 23 letras.
 - Con un test parametrizado escribo la comprobación una sola vez y se repite con cada línea de datos, ya sean 10, 20 o 30.
 - Uso `throw` y no `println` porque `println` solo muestra el mensaje y el programa sigue. `throw` para el método y dice qué ha fallado.
+
+---
+
+## Nivel 1 - Ejercicio 3: Control de excepciones
+
+### Enunciado
+Crear una clase con un método que provoque una `ArrayIndexOutOfBoundsException`, y comprobar con un test de JUnit que la excepción se lanza cuando corresponde.
+
+### Estructura
+```
+src/main/java/level1/exercise3/
+└── Playlist.java                → guarda canciones y responde la de una posición
+src/test/java/level1/exercise3/
+└── PlaylistTest.java            → comprueba que salta la excepción
+```
+
+### Qué comprueban los tests
+- Al pedir una posición que no existe, salta la excepción.
+
+### Lo que he aprendido / decisiones
+- Un array de 3 elementos tiene las posiciones 0, 1 y 2. Tener 3 elementos no es lo mismo que pedir la posición 3, que no existe.
+- El test se asegura de que salte el error cuando alguien pide un índice que no existe. Si no salta, el test sale en rojo.
+- Aquí no hace falta escribir `throw`, porque Java ya lanza este error solo. En el ejercicio 2 sí, porque Java no conoce las reglas de un DNI.
