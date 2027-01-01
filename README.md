@@ -1,11 +1,12 @@
 # S1.04 - Java Testing
 
-**Descripción**: Ejercicios en Java para practicar los tests unitarios con JUnit 5.
+**Descripción**: Ejercicios en Java para practicar los tests unitarios con JUnit 5 y AssertJ.
 
 ## Tecnologías
 - Java 21
 - Maven
 - JUnit 5
+- AssertJ
 - IntelliJ IDEA
 - Git y GitHub (Gitflow + Conventional Commits)
 
@@ -94,3 +95,33 @@ src/test/java/level1/exercise3/
 - Un array de 3 elementos tiene las posiciones 0, 1 y 2. Tener 3 elementos no es lo mismo que pedir la posición 3, que no existe.
 - El test se asegura de que salte el error cuando alguien pide un índice que no existe. Si no salta, el test sale en rojo.
 - Aquí no hace falta escribir `throw`, porque Java ya lanza este error solo. En el ejercicio 2 sí, porque Java no conoce las reglas de un DNI.
+
+---
+
+## Nivel 2: AssertJ
+
+### Enunciado
+Resolver siete ejercicios cortos con AssertJ, una librería para escribir validaciones más fáciles de leer que las de JUnit.
+
+### Estructura
+```
+src/test/java/level2/
+└── AssertJTest.java             → los siete ejercicios, un test para cada uno
+```
+
+Usa las clases `Book` y `Playlist` del nivel 1.
+
+### Qué comprueban los tests
+- Dos números son iguales y otro es diferente.
+- Dos variables son el mismo objeto y otra no.
+- Dos arrays de números son idénticos.
+- Una lista con objetos de varios tipos contiene lo que debe, con orden y sin orden, y no contiene un libro que no se añadió.
+- Un map contiene una key.
+- Al pedir una posición que no existe en el array, salta la excepción.
+- Un `Optional` está vacío.
+
+### Lo que he aprendido / decisiones
+- AssertJ me resulta más fácil de leer que JUnit, porque es como decirlo en forma hablada: `firstNumber` es igual a `secondNumber`.
+- Cada objeto creado con `new` ocupa un espacio nuevo en la memoria. Por eso dos libros con el mismo título son dos objetos diferentes.
+- Para que el test de la excepción salga en verde, tiene que saltar el error. Si pido la posición 1, que sí existe, sale en rojo.
+- La validación empieza siempre por `assertThat`. Si no, el test puede salir en verde sin validar nada.
